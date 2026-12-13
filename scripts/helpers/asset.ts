@@ -2,7 +2,7 @@
 
 import theme_env from '../../package.json'
 import { htmlTag, url_for, stripHTML } from 'hexo-util'
-import { getVendorLink } from '../utils'
+import { getAssetVersion, getVendorLink } from '../utils'
 import { resolveVendor } from '../../lib/vendors.cjs'
 
 hexo.extend.helper.register('_safedump', (source) => {
@@ -53,18 +53,18 @@ hexo.extend.helper.register('_vendor_font', () => {
 })
 
 hexo.extend.helper.register('_css', function (...urls) {
-  const { statics, css } = hexo.theme.config
+  const { statics, css, waline } = hexo.theme.config
 
   return urls.map(url => htmlTag('link', {
     rel: 'stylesheet',
-    href: url_for.call(this, `${statics}${css}/${url}?v=${theme_env.version}`)
+    href: url_for.call(this, `${statics}${css}/${url}?v=${getAssetVersion(waline)}`)
   }), '').join('')
 })
 
 hexo.extend.helper.register('_js', function (...urls) {
-  const { statics, js } = hexo.theme.config
+  const { statics, js, waline } = hexo.theme.config
 
-  return urls.map(url => htmlTag('script', { src: url_for.call(this, `${statics}${js}/${url}?v=${theme_env.version}`), type: 'module', fetchpriority: 'high', defer: true }, '')).join('')
+  return urls.map(url => htmlTag('script', { src: url_for.call(this, `${statics}${js}/${url}?v=${getAssetVersion(waline)}`), type: 'module', fetchpriority: 'high', defer: true }, '')).join('')
 })
 
 type vendorSource = {

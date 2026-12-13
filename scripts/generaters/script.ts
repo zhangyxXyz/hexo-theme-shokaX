@@ -1,7 +1,7 @@
 import env from '../../package.json'
 import fs from 'node:fs/promises'
 import { build } from 'esbuild'
-import { getVendorLink } from '../utils'
+import { getAssetVersion, getVendorLink } from '../utils'
 import { htmlTag, url_for } from 'hexo-util'
 import { walineTimePlugin } from '../utils/waline-time'
 import { musicPlayerPlugin } from '../utils/music-player'
@@ -141,7 +141,7 @@ hexo.extend.generator.register('script', async function (locals) {
   const resultApp = await build({
     plugins: [
       ...(theme.waline.enable ? [walineTimePlugin(theme.waline.relativeTimeDays,
-        theme.waline.client === 'seiun' ? await fs.readFile(path.resolve(hexo.theme_dir, 'vendor/waline@seiun/waline.js'), 'utf8') : undefined)] : []),
+        theme.waline.client === 'seiun' ? path.resolve(hexo.theme_dir, 'vendor/waline@seiun') : undefined)] : []),
       ...(theme.modules.player ? [musicPlayerPlugin(path.resolve(hexo.theme_dir, 'source/js/_app/components/music-source.ts'))] : [])
     ],
     write: false,
@@ -215,7 +215,8 @@ hexo.extend.generator.register('script', async function (locals) {
     let resultHtml = ''
     res.forEach((file) => {
       if (file.path.endsWith('.js')) {
-        resultHtml += htmlTag('link', { rel: 'modulepreload', href: url_for.call(this, file.path) }, '')
+        const href = file.path.endsWith('/siteInit.js') ? `${file.path}?v=${getAssetVersion(theme.waline)}` : file.path
+        resultHtml += htmlTag('link', { rel: 'modulepreload', href: url_for.call(this, href) }, '')
       }
     })
     return resultHtml

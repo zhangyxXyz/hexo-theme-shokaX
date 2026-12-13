@@ -1,0 +1,5 @@
+# Preserve the verified release bytes when checking out on Windows.
+vendor/waline@seiun/waline.js -text
+vendor/waline@seiun/*.css -text
+vendor/waline@seiun/version.json -text
+vendor/waline@seiun/RELEASE-LICENSE -text

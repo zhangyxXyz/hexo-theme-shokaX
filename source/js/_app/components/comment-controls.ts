@@ -26,31 +26,26 @@ function privacyIcon(locked: boolean) {
 export function syncCommentControls(container: HTMLElement) {
   const privateLabel = container.dataset.privateLabel || 'Private'
   container.querySelectorAll<HTMLElement>('.wl-panel').forEach(panel => {
-    const actions = panel.querySelector<HTMLElement>('.wl-actions')
+    const actions = panel.querySelector<HTMLElement>(':scope > .wl-footer > .wl-actions')
     if (!actions) return
-    const preview = actions.querySelector<HTMLButtonElement>('.shokax-comment-controls > button') ||
-      actions.querySelector<HTMLButtonElement>(':scope > button:last-child')
-    if (!preview || !panel.querySelector('.wl-preview')) return
+    // The preview is mounted on demand. An edit owned by another user has no
+    // toggle at all. Never turn a different button into a preview control.
+    const preview = actions.querySelector<HTMLButtonElement>(':scope > .wl-preview-toggle') ||
+      actions.querySelector<HTMLButtonElement>(':scope > input.upload ~ button.wl-action')
 
     // Waline always renders the emoji toggle before its optional GIF/upload
     // controls; identify that native button without depending on translated titles.
-    const emoji = actions.querySelector<HTMLButtonElement>(':scope > button.wl-action:not(.shokax-preview-switch)')
+    const emoji = actions.querySelector<HTMLButtonElement>(':scope > button.wl-action')
     if (emoji && emoji !== preview && panel.querySelector('.wl-emoji-popup')) {
       emoji.dataset.commentAction = 'emoji'
     }
 
-    const previewHeading = panel.querySelector<HTMLElement>('.wl-preview > h4')
+    const previewHeading = panel.querySelector<HTMLElement>(':scope > .wl-preview > h4')
     if (previewHeading) {
       const label = previewHeading.textContent?.replace(/[:：]\s*$/, '') || ''
       if (previewHeading.textContent !== label) previewHeading.textContent = label
     }
 
-    let group = actions.querySelector<HTMLElement>('.shokax-comment-controls')
-    if (!group) {
-      group = document.createElement('div')
-      group.className = 'shokax-comment-controls'
-      actions.append(group)
-    }
     const markdown = panel.querySelector<HTMLAnchorElement>('.shokax-markdown-guide') || actions.querySelector<HTMLAnchorElement>('a[href]')
     if (markdown) {
       markdown.classList.add('shokax-markdown-guide')
@@ -62,9 +57,11 @@ export function syncCommentControls(container: HTMLElement) {
       }
       if (markdown.parentElement !== tools) tools.append(markdown)
     }
-    const privacy = panel.querySelector<HTMLElement>('.wl-private-reply')
+    const privacy = panel.querySelector<HTMLElement>(':scope > .wl-private-reply') ||
+      actions.querySelector<HTMLElement>(':scope > .wl-private-reply')
     if (privacy) {
-      privacy.dataset.themeTooltip = privacy.dataset.visibilityReason || [privateLabel, container.dataset.privateHint].filter(Boolean).join(' · ')
+      privacy.dataset.privateLabel = privateLabel
+      privacy.dataset.themeTooltip = privacy.dataset.visibilityReason || privacy.textContent?.trim() || privateLabel
       privacy.removeAttribute('title')
       const input = privacy.querySelector('input')
       input?.setAttribute('role', 'switch')
@@ -72,16 +69,11 @@ export function syncCommentControls(container: HTMLElement) {
       if (!privacy.querySelector('.shokax-private-icon')) {
         privacy.append(privacyIcon(false), privacyIcon(true))
       }
+      if (privacy.parentElement !== actions) actions.insertBefore(privacy, preview)
     }
-    preview.classList.add('shokax-preview-switch')
-    preview.setAttribute('role', 'switch')
-    preview.setAttribute('aria-label', preview.getAttribute('title') || preview.dataset.themeTooltip || preview.getAttribute('aria-label') || '')
-    preview.setAttribute('aria-checked', String(preview.classList.contains('active')))
-    // Avoid moving already grouped controls on every native render (and losing focus).
-    for (const control of [privacy, preview]) {
-      if (!control || control.parentElement === group) continue
-      const before = control !== preview && preview.parentElement === group ? preview : null
-      group.insertBefore(control, before)
+    if (preview) {
+      preview.classList.add('shokax-preview-switch')
+      preview.setAttribute('aria-pressed', String(preview.classList.contains('active')))
     }
     // Use the theme's delegated tooltip, including after Waline restores titles.
     panel.querySelectorAll<HTMLElement>('.wl-action').forEach(control => {

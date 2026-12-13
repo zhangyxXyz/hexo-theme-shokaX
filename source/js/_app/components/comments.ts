@@ -6,14 +6,13 @@ import { createCommentMarkdown } from './comment-markdown'
 import { createCommentMedia } from './comment-media'
 import { observeCommentDecorations } from './comment-observer'
 import { syncCommentControls } from './comment-controls'
-import { init, defaultLocales } from '@waline/client'
+import { init, defaultLocales, pageviewCount } from '@waline/client'
 import { getFooterCommentBadge, getFooterLevelBadge, type FooterBadgeColors } from './footer-comment-badge'
-import { pageviewCount } from '@waline/client/pageview'
 import { isVisitorReadOnly } from './visitors/waline'
 import { resourceURL } from '../globals/resources'
 // @ts-ignore
 await import('@waline/client/style')
-// Browser / OS icons supplied by the installed Waline version.
+// Browser / OS icons supplied by the selected Waline build.
 // @ts-ignore
 await import('@waline/client/meta')
 

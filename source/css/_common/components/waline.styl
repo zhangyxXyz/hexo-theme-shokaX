@@ -294,6 +294,15 @@
     margin: .5rem 0 .5rem .75rem
     border-radius: .75rem
     box-shadow: 0 4px 18px var(--grey-9-a1)
+    transition: border-color .2s ease, box-shadow .2s ease
+
+    &:focus-within
+      border-color: var(--accent-border)
+      box-shadow: 0 0 0 3px var(--accent-soft)
+
+    &:has(.wl-private-reply input:checked)
+      border-color: var(--color-blue-a3)
+      box-shadow: 0 0 0 3px var(--color-blue-a1)
 
     // The fork renders a direct paragraph for locked private edit/reply visibility.
     // Keep it inside the editor padding, clear of the floating Markdown guide.
@@ -374,15 +383,13 @@
       font-size: 24px
       line-height: 1
 
-    &:hover, &.active, &[aria-checked='true'], &:has(input:checked)
+    &:hover, &.active, &[aria-pressed='true'], &:has(input:checked)
       color: var(--primary-color)
+      background: var(--accent-soft)
 
     &:focus-visible, &:has(input:focus-visible)
       outline: 2px solid var(--primary-color)
       outline-offset: -2px
-
-  .shokax-comment-controls
-    display: contents
 
   .shokax-editor-tools
     position: absolute
@@ -532,10 +539,22 @@
       display: none
 
     &:has(input:checked)
+      color: var(--color-blue)
+      background: var(--color-blue-a1)
       .is-unlocked
         display: none
       .is-locked
         display: block
+
+      @media (min-width: 581px)
+        width: auto
+        padding-inline: .25rem .5rem
+
+        &::after
+          content: attr(data-private-label)
+          font-size: .75rem
+          font-weight: 600
+          white-space: nowrap
 
     &:has(input:disabled), &:has(input[aria-disabled="true"])
       cursor: not-allowed
@@ -952,8 +971,24 @@
 
   .wl-power
     margin: 0
-    color: var(--grey-5)
-    font-size: .6875rem
+    color: var(--grey-6)
+    font-size: .75rem
+
+    a
+      display: inline-flex
+      align-items: center
+      gap: .15rem
+      color: var(--accent-hover)
+      font-weight: 600
+      text-decoration: none
+
+      &::after
+        content: '↗'
+        font-size: .875em
+
+      &:hover
+        text-decoration: underline
+        text-underline-offset: .2em
 
   @media (max-width: 580px)
     --waline-avatar-size: 2.5rem

@@ -643,11 +643,11 @@
         "text": ["要插入一个萌萌哒的表情吗？", "要来一发表情吗？"]
       },
       {
-        "selector": ".shokax-preview-switch[aria-checked='false']",
+        "selector": ".shokax-preview-switch[aria-pressed='false']",
         "text": ["要预览一下你的发言吗？", "先看看评论排版得怎么样吧～"]
       },
       {
-        "selector": ".shokax-preview-switch[aria-checked='true']",
+        "selector": ".shokax-preview-switch[aria-pressed='true']",
         "text": ["确定要关闭你输入评论的预览吗？"]
       },
       {
