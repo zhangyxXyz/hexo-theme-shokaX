@@ -1,11 +1,11 @@
 # Seiun Waline client snapshot
 
 - Repository: https://github.com/zhangyxXyz/waline (customizations on `dev`).
-- The [v1.43.8-seiun release](https://github.com/zhangyxXyz/waline/releases/tag/v1.43.8-seiun) uses source [7cfee8b6](https://github.com/zhangyxXyz/waline/commit/7cfee8b61bb20f1984909735eb5df52e5f55f63b) and client `3.16.3-seiun`.
-- Built locally on 2026-12-13 with Node.js 24.20.0 and pnpm 12.3.1. The verified SHA-256 of `waline-client.tar.gz` is `1dc9e029e31e74deaee33e00e38bc49b894cb542f99cd9f6fdcd629ea61b8605`.
+- The [v1.43.8-seiun release](https://github.com/zhangyxXyz/waline/releases/tag/v1.43.8-seiun) uses source [e858ae5b](https://github.com/zhangyxXyz/waline/commit/e858ae5b7f671fc725d1941312a78de6d4a6b399) and client `3.16.3-seiun`.
+- Built by [GitHub Actions](https://github.com/zhangyxXyz/waline/actions/runs/49091755326) on 2026-12-13 with Node.js 26.15.0 and pnpm 12.27.0. The verified SHA-256 of `waline-client.tar.gz` is `fac98cf1898375b2fbd668c674c5ef03dee2011e787f2c4d9fad5dbdb858e85c`.
 - The client only previews new drafts and edits by their original author. UserList is omitted from the theme bundle. The client handles emoji readiness and preview rendering itself.
 - After submission or deletion, visible pages reload their authoritative counts and levels. Deleting the active reply/edit target restores the root editor and preserves its draft; failed deletion keeps the current editor and reports an error.
-- The SHA-256 of `waline.js` is `75ca059af012df9a5da43e41dd851ecae6d6ea7d50bc059f9a10fecd8b1795d3`.
+- The SHA-256 of `waline.js` is `1f38e4c1e1c3ca8a73228aebf414fd5be40f4e13c5f387d4465bd11a715bcbad`.
 - Edit/reply drafts and visibility choices are retained separately per comment in page memory. Successful submission clears that draft; account/page changes clear all operation drafts. Top-level public/private modes share one draft; only public mode persists it. hideAdminLevel optionally hides administrator level badges while preserving exclusive labels.
 - Editing restores recognized `@waline/emojis` images to emoji tokens, ignoring package version and mirror origin. Unknown images and code examples remain untouched; submission still serializes emoji images for server rendering.
 - Optional `levelColors` and `labelColors` accept light/dark text, background and border palettes. Client fields override server level/label colors; unset fields preserve server colors or default styling.
